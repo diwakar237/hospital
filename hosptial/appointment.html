@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment | CarePlus Hospital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-bar">
+    <span>🚨 24/7 Emergency & Trauma Helpline: +91 416 222 0000</span>
+    <span>📍 Katpadi Main Road, Vellore, Tamil Nadu</span>
+  </div>
+
+  <header>
+    <a href="index.html" class="logo">
+      <div class="logo-icon">+</div>
+      Care<span>Plus</span>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="departments.html">Departments</a>
+      <a href="doctors.html">Doctors</a>
+      <a href="appointment.html" class="nav-cta active">Book Appointment</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="section-header">
+      <h1>Book an Appointment</h1>
+      <p>Schedule an outpatient consultation online. Our patient coordinator will confirm your time slot via SMS and call.</p>
+    </div>
+
+    <div class="form-layout">
+      <aside class="info-panel">
+        <h3>Patient Helpdesk</h3>
+        <p>Need assistance choosing the right specialist or preparing for your visit? Reach out directly.</p>
+        
+        <div class="info-item">
+          <strong>OPD Appointment Desk</strong>
+          <span>+91 416 222 1111</span>
+        </div>
+        <div class="info-item">
+          <strong>Hospital Address</strong>
+          <span>No. 42, Katpadi Main Road, Vellore, Tamil Nadu 632004</span>
+        </div>
+        <div class="info-item">
+          <strong>Consultation Hours</strong>
+          <span>Monday – Saturday: 8:00 AM – 8:00 PM<br>Sunday: Emergency Only</span>
+        </div>
+      </aside>
+
+      <form id="bookingForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Patient Full Name *</label>
+            <input type="text" id="fullName" placeholder="e.g., Ananya Sharma" required>
+          </div>
+          <div class="form-group">
+            <label for="age">Age *</label>
+            <input type="number" id="age" min="0" max="120" placeholder="e.g., 32" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Mobile Number *</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="department">Select Department *</label>
+            <select id="department" required>
+              <option value="">-- Choose Department --</option>
+              <option value="Cardiology">Cardiology</option>
+              <option value="Orthopedics">Orthopedics</option>
+              <option value="Neurology">Neurology</option>
+              <option value="Pediatrics">Pediatrics</option>
+              <option value="Obstetrics & Gynecology">Obstetrics & Gynecology</option>
+              <option value="Internal Medicine">Internal Medicine</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="visitType">Consultation Type *</label>
+            <select id="visitType" required>
+              <option value="In-Person Hospital Visit">In-Person Hospital Visit</option>
+              <option value="Video Teleconsultation">Video Teleconsultation</option>
+              <option value="Preventive Health Checkup">Preventive Health Checkup</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Preferred Date *</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="form-group">
+            <label for="timeSlot">Preferred Time Slot *</label>
+            <select id="timeSlot" required>
+              <option value="Morning (9:00 AM - 12:00 PM)">Morning (9:00 AM – 12:00 PM)</option>
+              <option value="Afternoon (12:00 PM - 4:00 PM)">Afternoon (12:00 PM – 4:00 PM)</option>
+              <option value="Evening (4:00 PM - 7:30 PM)">Evening (4:00 PM – 7:30 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="symptoms">Symptoms or Additional Notes (Optional)</label>
+          <textarea id="symptoms" rows="3" placeholder="Briefly describe your symptoms or preferred doctor..."></textarea>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Confirm Appointment Request</button>
+
+        <div id="confirmationMessage" class="success-banner"></div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>CarePlus Hospital</h4>
+        <p style="font-size: 0.9rem;">Delivering ethical, affordable, and advanced healthcare services with compassion.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="departments.html">Departments</a>
+        <a href="doctors.html">Our Doctors</a>
+        <a href="appointment.html">Book Appointment</a>
+      </div>
+      <div>
+        <h4>Contact & Hours</h4>
+        <p style="font-size: 0.9rem;">OPD Hours: Mon – Sat, 8:00 AM – 8:00 PM<br>Emergency: Open 24 Hours<br>Email: care@careplushospital.in</p>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2026 CarePlus Multi-Specialty Hospital. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value;
+      const dept = document.getElementById('department').value;
+      const date = document.getElementById('date').value;
+      const slot = document.getElementById('timeSlot').value;
+
+      const banner = document.getElementById('confirmationMessage');
+      banner.style.display = 'block';
+      banner.innerHTML = `✅ Thank you, <strong>${name}</strong>! Your appointment request for <strong>${dept}</strong> on <strong>${date}</strong> (${slot}) has been received. Our desk will call you shortly.`;
+      
+      this.reset();
+    });
+  </script>
+</body>
+</html>
+
